@@ -5,3 +5,93 @@
 #PROBLEMA #2 DE LA FASE 5
 
 # PROBLEMA 2 - RESTAURANTE
+
+
+#CREAR LA MATRIZ DE PRODUCTOS DEL MENÚ DEL RESTAURANTE
+#CADA FILA CONTIENE EL NOMBRE DEL PRODUCTO, LA CATEGORÍA Y EL PRECIO BASE
+productos_menu = [
+    ["Sancocho de gallina", "Plato fuerte", 25000],
+    ["Bandeja paisa", "Plato fuerte", 32000],
+    ["Ajiaco", "Plato fuerte", 25000],
+    ["Arroz con pollo", "Plato fuerte", 20000],
+    ["Tamal", "Para picar", 10000],
+    ["Empanadas x3", "Para picar", 9000],
+    ["Arepas de queso x2", "Para picar", 7000],
+    ["Chorizo", "Para picar", 4000],
+    ["Postre de natas", "Postre", 5000],
+    ["Postre de tres leches", "Postre", 6000]
+]
+
+#SE CREA UNA FUNCION PARA CALCULAR EL PRECIO FINAL DEL PRODUCTO SEGÚN SU CATEGORÍA Y PRECIO BASE
+#EN ESTE CASO DECIDI ESTABLECER UN DESCUENTO DEL 15% PARA LOS PLATOS FUERTES QUE SUPEREN LOS $20,000 PESOS
+def precio_final(categoria, precio_base):
+    if categoria == "Plato fuerte" and precio_base > 20000:
+        return precio_base * 0.85
+    return precio_base
+
+#SE DE LA BIENVENIDA AL RESTAURANTE Y SE MUESTRA EL MENÚ DISPONIBLE
+print("!BIENVENIDO AL RESTAURANTE EL SABOR DE LA CASA!")
+print("HOY LOS PLATOS FUERTES QUE SUPEREN LOS $20,000 PESOS TIENEN UN DESCUENTO DEL 15%")
+print("\nMENÚ DISPONIBLE:")
+
+for producto in productos_menu:
+    nombre, categoria, precio_base = producto
+    print(f"{categoria}: {nombre} - ${precio_base}")
+    
+#SE CREA UN BUCLE PARA PERMITIR AL USUARIO SELECCIONAR UNO O VARIOS PRODUCTOS DEL MENÚ
+productos_seleccionados = []
+continuar = "si"
+
+while continuar.lower() == "si":
+    nombre_elegido = input("\nEscribe el nombre del producto que deseas (tal cual aparece en el menú): ").strip()
+    encontrado = False
+
+    for producto in productos_menu:
+        if producto[0].lower() == nombre_elegido.lower():
+            productos_seleccionados.append(producto)
+            encontrado = True
+            break
+
+    if encontrado == False:
+        print("El producto ingresado no se encuentra en el menú. Por favor, intenta nuevamente.")
+
+    continuar = input("¿Deseas elegir otro producto? (si/no): ").strip().lower()
+    while continuar not in ["si", "no"]:
+        continuar = input("Respuesta inválida. Por favor, responde 'si' o 'no': ").strip().lower()
+
+#SE MUESTRA EL RESUMEN DE LA COMPRA, EL PRECIO FINAL DE CADA PRODUCTO Y EL TOTAL A PAGAR
+if len(productos_seleccionados) > 0:
+    total_base = 0
+    total_descuentos = 0
+    total_pago = 0
+
+    print("\nRESUMEN DE LA COMPRA:")
+
+    for producto in productos_seleccionados:
+        nombre = producto[0]
+        categoria = producto[1]
+        precio_base = producto[2]
+
+        precio_con_descuento = precio_final(categoria, precio_base)
+        descuento = precio_base - precio_con_descuento
+
+        print("\nProducto:", nombre)
+        print("Precio base: $", precio_base)
+
+        if descuento > 0:
+            print("Descuento aplicado: $", descuento)
+        else: 
+            print("No aplica descuento.")
+
+        print("Precio final: $", precio_con_descuento)
+
+        total_base += precio_base
+        total_descuentos += descuento
+        total_pago += precio_con_descuento
+
+else:
+    print("No se seleccionaron productos del menú.")
+    
+print("\nTOTAL ANTES DE DESCUENTOS: $", total_base)
+print("TOTAL DESCUENTOS APLICADOS: $", total_descuentos)
+print("TOTAL A PAGAR: $", total_pago)
